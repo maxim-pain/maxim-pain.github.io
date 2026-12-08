@@ -43,6 +43,8 @@ for name in PAGES:
   except ValueError:errors.append(name+': invalid structured data')
  text=(ROOT/name).read_text()
  if 'pain.max@gmail.com' in text or 'From bare metal to' in text:errors.append(name+': stale positioning/contact')
+ if 'tel:+972544752283' not in text:errors.append(name+': clickable phone missing')
+ if name=='index.html' and 'Call +972 54-475-2283' not in text:errors.append('Homepage call action missing')
 for name,p in pages.items():
  for ref in p.refs:
   u=urlsplit(ref)
