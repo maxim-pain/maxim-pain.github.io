@@ -36,7 +36,7 @@ python3 scripts/check-site.py
 node --check assets/main.js
 ```
 
-PDF files are maintained separately. Do not regenerate approved PDFs from the web page and silently change their content or pagination. The existing portrait is retained from the repository.
+PDF files are maintained separately. Do not regenerate approved PDFs from the web page and silently change their content or pagination. The current LinkedIn portrait is the original JPEG supplied by the owner, reused without retouching. The same portrait appears in both current CVs.
 
 ## Optional development checks
 
