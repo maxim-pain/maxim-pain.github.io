@@ -1,168 +1,63 @@
-# maxim-pain.github.io
+# Max Pain — Architecture & Ownership
 
-Personal site and resume for Max Pain — embedded systems tech lead. Plain HTML, CSS and JS.
-No build step, no dependencies, no framework. Lives at <https://maxim-pain.github.io>.
+A redesigned portfolio for a principal embedded engineer, platform architect and technical leader. Target: <https://maxim-pain.github.io/>.
 
-```
-index.html            home — headline, portrait, stat strip, "what I am proudest of", AI, technologies
-projects.html         selected work — AR glasses platform in depth, GM build framework,
-                      AV central compute, EVA avionics, Munters IoT platform
-resume.html           full resume, 11 roles across 25 years — prints to a clean 5-page PDF
-contact.html          email / phone / LinkedIn / GitHub
-404.html              styled not-found page (GitHub Pages serves this automatically)
+Plain HTML, CSS and JavaScript. **No production dependencies, build step, server, secrets or external application integrations are required.** `.nojekyll` preserves the static output on GitHub Pages.
 
-assets/style.css      the whole design system — role-based tokens, dark + light
-assets/main.js        theme toggle, scroll reveal, active nav, print button
-assets/max-pain.jpg   headshot (home hero + resume header)
-assets/favicon.svg    the dual-core mark
+## Pages
 
-.nojekyll             tells GitHub Pages to serve files verbatim (see below)
-robots.txt            allows crawling, points at the sitemap
-sitemap.xml           the four real pages
-docs/DESIGN.md        the six visual rules — read before changing anything visual
+- `index.html`: positioning, animated software map, current platform scope, selected evidence, methods and both CVs.
+- `projects.html`: Snke, GM, Munters, Baxter, avionics and motion-control case studies.
+- `resume.html`: complete career, separate GM roles, BVR/Elbit continuity, education and CV downloads.
+- `contact.html`: current Outlook address, phone, LinkedIn, GitHub and vCard; optional copy-to-clipboard.
+- `404.html`: GitHub Pages error page.
 
-setup.sh              one-time: init the repo, verify your token
-serve.sh              run it locally
-push.sh               commit + publish
-pull.sh               fetch changes made on github.com
-scripts/lib.sh        shared plumbing for the four scripts
-deploy.conf.example   template for your credentials
+`assets/Max-Pain-CV.pdf` is the current three-page short CV. `assets/Max-Pain-CV-Detailed.pdf` is the five-page detailed CV. `assets/Max-Pain-Resume.pdf` remains a compatibility copy of the short CV for older shared links.
+
+## Review locally
+
+Open `index.html` directly, or run this command from the checkout:
+
+```sh
+python3 -m http.server 3000 --bind 127.0.0.1
 ```
 
----
+Then visit `http://localhost:3000/`. This command is for the reviewer's own machine; Cloud preview availability depends on the selected environment. No personal data is submitted by the site. Contact uses the visitor's email client.
 
-## Run it locally
+## Source and content
 
-```bash
-./serve.sh              # http://localhost:8000, opens your browser
-./serve.sh 3000         # different port
+`data/career.json` stores the approved detailed career records. `scripts/build-pages.py` contains the shared layout and editorial page content. Generated HTML is committed and deploys directly.
+
+After editing those sources:
+
+```sh
+python3 scripts/build-pages.py
+python3 scripts/check-site.py
+node --check assets/main.js
 ```
 
-Edit a file, save, reload. Responses carry no-cache headers so you never look at a stale
-stylesheet. `Ctrl-C` to stop. Needs nothing but `python3`.
+PDF files are maintained separately. Do not regenerate approved PDFs from the web page and silently change their content or pagination. The existing portrait is retained from the repository.
 
----
+## Optional development checks
 
-## First-time setup (once per machine)
+The website does not need Node. `package.json` contains development-only DOM and CSS checks. Use a compatible Node release as declared there:
 
-### 1. Make a Personal Access Token
-
-GitHub has not accepted account passwords over HTTPS since 2021, so "username + password" is
-not an option — you need a **Personal Access Token**, used *as* the password.
-
-1. <https://github.com/settings/tokens?type=beta> → **Generate new token**
-2. **Repository access** → *Only select repositories* → `maxim-pain.github.io`
-3. **Permissions** → *Repository permissions* → **Contents: Read and write**
-4. Expiration: 90 days is a reasonable default
-5. **Generate token** and copy it — GitHub shows it exactly once
-
-### 2. Fill in your config
-
-```bash
-cp deploy.conf.example deploy.conf
-chmod 600 deploy.conf
-nano deploy.conf          # paste username + token
+```sh
+npm install
+npm run check:static
+npm run check:interactions
 ```
 
-`deploy.conf` is gitignored, so it is never committed or pushed. The scripts additionally
-refuse to push if they ever find it tracked by git.
+Checks cover page landmarks, links/anchors, metadata, CV assets, data consistency, CSS parsing, architecture interaction/autoplay, motion controls, OS reduced-motion preference, themes, keyboard/menu behavior, clipboard fallback, print disclosure state and no-JS source content.
 
-### 3. Run setup
+**Verification limit:** DOM checks do not render pixels or establish visual layout at every viewport. In the current Cloud chat, browser-control tools were unavailable; no rendered-browser/mobile visual QA is claimed. Complete a visual browser review before publishing.
 
-```bash
-./setup.sh
-```
+## Git workflow
 
-Checks your token against the GitHub API, says specifically what is wrong if it fails,
-initialises the repo, points `origin` at GitHub and makes the first commit. It does not push.
+Work is on `redesign/platform-portfolio-2026-12`. Main and the live GitHub Pages site are unchanged. This local implementation has not been pushed or merged.
 
----
+Review the branch and complete visual QA first. Push this branch and open a PR only when that step is requested; merge to the Pages source branch only after approval. The legacy `push.sh` can publish the active checkout and should not be used as a preview command.
 
-## Publish
+## Design
 
-```bash
-./push.sh                        # auto message
-./push.sh "rewrote the resume"   # your own message
-```
-
-Stages everything, commits, rebases on anything new from GitHub, pushes. Live in about a
-minute at <https://maxim-pain.github.io>.
-
-```bash
-./pull.sh                        # bring down edits made on github.com
-```
-
----
-
-## What GitHub Pages actually does (and what this repo does about it)
-
-Pages is a **static file host** — no server-side code, no custom headers, no redirects. This
-site is static HTML/CSS/JS, so it is fully compatible. The specifics that matter:
-
-| Pages behaviour | How this repo handles it |
-| --- | --- |
-| **Runs your repo through Jekyll by default**, which can transform or skip files (anything starting with `_` or `.` is dropped) | **`.nojekyll`** at the repo root turns Jekyll off entirely — files are served byte-for-byte, and builds are faster |
-| Repo named `<user>.github.io` serves at the **domain root**; a project repo serves under `/<repo>/` | All links are **relative** (`assets/style.css`, not `/assets/style.css`), so the site works either way |
-| Paths are **case-sensitive** on the server even if your local filesystem is not | Everything is lowercase and verified to match |
-| **HTTPS only** — mixed content is blocked | The only external resource is Google Fonts over HTTPS |
-| Serves **`404.html`** for unknown paths | Included, styled to match, `noindex` |
-| No custom cache headers | `serve.sh` sets no-cache locally only; nothing depends on it in production |
-| Limits: 1 GB repo, 100 MB per file, 100 GB/month soft bandwidth | The whole site is ~270 KB |
-| Pages is enabled automatically for a `<user>.github.io` repo | Nothing to configure — if it 404s after a few minutes, check **Settings → Pages**: *Deploy from a branch*, branch `main`, folder `/ (root)` |
-
-Build status: <https://github.com/maxim-pain/maxim-pain.github.io/actions>
-
-**The site also works with JavaScript switched off.** The scroll-reveal effect only hides
-content when the `js` class is present on `<html>`, which the inline head script sets. If JS
-never runs — blocked, broken, or a crawler that does not execute it — every element renders
-visible instead of the page appearing blank. Verified by stripping all JS and rendering.
-
----
-
-## Where the token lives
-
-The scripts never write the token into `.git/config`, never put it in the remote URL, and
-never pass it as a command-line argument (where `ps aux` would expose it). It is handed to git
-through a short-lived `GIT_ASKPASS` helper in a `mktemp` file, deleted when the script exits.
-`git remote -v` shows a clean `https://github.com/...` URL.
-
-If a token leaks: revoke it at <https://github.com/settings/tokens> and generate a new one.
-
----
-
-## Editing the content
-
-The site is built from your LinkedIn export, your CV (v0.1.7) and the AR-glasses brief. Two
-facts are **inferred rather than sourced**, both marked with an `EDIT:` comment in
-`resume.html` and appearing nowhere else on the site:
-
-1. The **Snke XR start year** (`2025 — present`)
-2. The **Baxter Healthcare end year** (`2024 — 2025`)
-
-Correct those two and the whole site is accurate.
-
-Deliberately kept off the public site: silicon part numbers and product names for the current
-AR platform, internal repo paths, and port mappings. The site describes the *work* ("primary
-SoC", "secondary SoC") without publishing the platform. Everything about GM, Baxter, Elbit,
-BVR and the rest comes from your own CV, so it is already public.
-
-Where to add things as you go:
-
-- **New achievement** → an `.ach` block in `index.html` §01. Keep every one to a concrete
-  outcome with a number or a "first" — never a duty.
-- **New project write-up** → a numbered section in `projects.html`, same `.ach` pattern.
-- **New role** → a `.tl-item` in `resume.html`. Recent roles get bullets and a `.tl-stack`
-  tech line; older ones use `.tl-item.is-brief` with a single paragraph.
-
-## Changing how it looks
-
-Read [docs/DESIGN.md](docs/DESIGN.md) first. Short version: colour is assigned by role, not by
-hex; the tokens are at the top of `assets/style.css`; saturated colour appears only when it
-means something (`--primary` = interactive, `--main`/`--sub` = which compute core,
-`--ok`/`--warn`/`--error` = status). Both themes are maintained — if you touch one, check the
-other with the toggle in the nav. After editing `resume.html`, check the print layout with
-Ctrl-P; the print stylesheet flattens the palette to black-on-white and collapses chip grids
-into flowing text so the PDF stays tight.
-
-Local design skills live in `.claude/skills/` (gitignored, never published) so any Claude Code
-session in this repo picks up the same rules.
+Read [docs/DESIGN.md](docs/DESIGN.md). It documents content scope, visual roles, animation behavior, accessibility and the distinction between technical ownership and people management.

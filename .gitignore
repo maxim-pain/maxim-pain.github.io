@@ -17,3 +17,8 @@ Thumbs.db
 # Local scratch
 *.log
 .serve-pid
+
+# Optional development checks and local preview artifacts
+node_modules/
+.qa/
+artifacts/

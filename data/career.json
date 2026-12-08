@@ -1,0 +1,327 @@
+[
+  {
+    "company": "Snke XR",
+    "title": "Principal Engineer / Platform Lead — Systems, Bring-up",
+    "dates": "Dec 2025–present",
+    "intro": "Sole engineer responsible for platform bring-up and foundational software for dual-SoC medical AR/XR glasses. Individual contributor owning architecture, hands-on development and integration across multiple interconnected software stacks, from newly delivered hardware through operational platforms, signed releases and OTA updates.",
+    "bullets": [
+      [
+        "Platform architecture & reuse",
+        "Architect and develop reusable foundations around hardware constraints, interfaces, timing, concurrency and failure modes, supporting future product development."
+      ],
+      [
+        "Firmware through Android",
+        "Develop and integrate UEFI boot and power initialization, DSP and TrustZone/secure-world firmware, signed peripheral images, Linux kernel and drivers, device-tree overlays, Android system/vendor software, HALs, services and SELinux configuration."
+      ],
+      [
+        "Subsystem integration",
+        "Bring up cameras, microdisplays, DSP sensors, power/audio, wireless connectivity and the inter-SoC link. Implement hardware-triggered frame synchronization and camera-to-IMU timing; work across SLAM, marker and hand-tracking integration."
+      ],
+      [
+        "Performance & reliability",
+        "Optimize tracking and system-level behavior. Trace faults across firmware, kernel, drivers and userspace—including frame loss, cross-core DMA routing, PCIe recovery and camera-control failures—and stabilize latency and throughput under sustained load."
+      ],
+      [
+        "Engineering infrastructure & delivery",
+        "Build standardized environments, reproducible containerized builds, layered device-tree tooling, versioning, coordinated dual-core deployment, signed-image release workflows and OTA updates."
+      ],
+      [
+        "Tools & automation",
+        "Develop fleet DevTools, an on-device C++ camera/sensor service with SDK and viewer, and 40+ procedures for flashing, image verification, deployment and subsystem testing."
+      ],
+      [
+        "AI-assisted engineering",
+        "Use Claude Code and reusable agent skills alongside platform development, debugging and verification, retaining responsibility for architecture, implementation decisions and validation on target hardware."
+      ]
+    ],
+    "stack": "C/C++ · UEFI · TrustZone · DSP · Linux kernel · Android/AOSP · HAL · SELinux · Device tree · PCIe/DMA · V4L2 · MIPI DSI · OTA · Electron"
+  },
+  {
+    "company": "Baxter Healthcare Corporation",
+    "title": "Principal SW Engineer — Platform & Infrastructure",
+    "dates": "Nov 2024–Dec 2025",
+    "intro": "Owned embedded development and release infrastructure within a regulated medical-device environment, combining hands-on implementation, infrastructure design and technical guidance.",
+    "bullets": [
+      [
+        "Embedded platform infrastructure",
+        "Supported Yocto image creation for custom NXP systems; worked across development environments, build tooling and platform integration workflows."
+      ],
+      [
+        "Automation & delivery",
+        "Redesigned, refactored and implemented automated CI/CD flows with embedded support. Introduced Docker, Azure Agents, Python and Bash automation to reduce manual environment preparation and improve repeatability."
+      ],
+      [
+        "Cloud architecture",
+        "Led the design of a separated Azure subscription and tenancy model, giving product and organizational workloads independent, governable resource boundaries."
+      ],
+      [
+        "Technical guidance",
+        "Mentored engineers on build tooling, compilation, linking and code organization; resolved environment issues and helped teams maintain their development infrastructure."
+      ]
+    ],
+    "stack": "Yocto · NXP · Azure / Azure Agents · Docker · CI/CD · Python · Bash"
+  },
+  {
+    "company": "General Motors",
+    "title": "Tech Lead — Platform & Infrastructure",
+    "dates": "Dec 2019–Nov 2024",
+    "intro": "Provided hands-on technical leadership for embedded automotive platforms supporting autonomous-driving development. Owned architectural decisions, platform integration and reusable engineering infrastructure across hardware, operating systems, middleware and application teams.",
+    "bullets": [
+      [
+        "Platform architecture & integration",
+        "Led cross-functional bring-up and multi-SoC enablement on NVIDIA DRIVE and Qualcomm Ride. Delivered Safe Linux and containerized embedded solutions aligned with functional-safety / ISO 26262 practices."
+      ],
+      [
+        "Vehicle communications",
+        "Worked with vehicle CAN communications and CAN traffic transported over Ethernet as part of automotive platform integration."
+      ],
+      [
+        "Engineering tools & automation",
+        "Architected and implemented a modular, multi-platform build framework that reduced time to a first successful build from approximately three weeks to 15 minutes. Supported native Linux and cross-compilation to ARM, QNX and multiple Yocto distributions; adopted across numerous GM organizations and projects."
+      ],
+      [
+        "Development standards",
+        "Standardized toolchains, reproducible development environments and automated build, test, deployment and release workflows."
+      ],
+      [
+        "Technical leadership",
+        "Reviewed architecture, resolved complex integration problems, unblocked teams and mentored engineers. Collaborated globally with perception, AI/ML and robotics groups to integrate their work into embedded platforms."
+      ]
+    ],
+    "stack": "C/C++ · QNX · Linux/Yocto · NVIDIA DRIVE · Qualcomm Ride · CAN · CAN over Ethernet · Conan · CMake · Jenkins · Docker"
+  },
+  {
+    "company": "General Motors",
+    "title": "Senior Real-Time Embedded Software Engineer",
+    "dates": "May 2017–Dec 2019",
+    "intro": "Developed embedded platform foundations for GM Israel’s autonomous-driving program across compute bring-up, operating systems, middleware and development infrastructure.",
+    "bullets": [
+      [
+        "Platform foundations",
+        "Brought up the program’s first central compute unit and core software infrastructure, enabling autonomous-vehicle development and integration."
+      ],
+      [
+        "Middleware",
+        "Evaluated and integrated RTI DDS and Adaptive AUTOSAR for inter-process communication and distributed applications."
+      ],
+      [
+        "Embedded AI & data",
+        "Integrated CUDA into embedded compute and ported Torch to QNX and Linux. Developed a high-performance C++ Vehicle Data Records parser supporting machine-learning pipelines and Elasticsearch analytics."
+      ],
+      [
+        "Development infrastructure",
+        "Created the program’s first on-site Docker development environment and established reusable third-party library infrastructure in Artifactory."
+      ],
+      [
+        "Program contribution",
+        "Contributed to the core team that delivered GM Israel’s first hands-free autonomous-driving demonstration."
+      ]
+    ],
+    "stack": "C/C++ · QNX · Linux · CUDA · Torch · RTI DDS · Adaptive AUTOSAR · Artifactory · Docker"
+  },
+  {
+    "company": "OSR Enterprises AG",
+    "title": "Senior Automotive Embedded Software Solutions Engineer",
+    "dates": "Nov 2016–May 2017",
+    "intro": "Developed embedded software for an early-stage autonomous-driving platform, combining compute bring-up, sensor integration and MCU-based services.",
+    "bullets": [
+      [
+        "Compute platform",
+        "Brought up Renesas R-Car using Yocto-based Automotive Grade Linux, establishing a foundation for software development and system integration."
+      ],
+      [
+        "Sensor integration",
+        "Integrated Velodyne LiDAR with R-Car for proof-of-concept ADAS functionality."
+      ],
+      [
+        "Embedded control",
+        "Designed and implemented an MCU-based power-management service controlling the central compute unit."
+      ],
+      [
+        "Platform evaluation",
+        "Evaluated automotive sensors, compute platforms and software stacks. Built practical knowledge of ADAS architecture and functional-safety concepts, including ASIL A–D and ISO 26262, with familiarity in AUTOSAR, QNX, GHS Integrity and PikeOS."
+      ]
+    ],
+    "stack": "C/C++ · Renesas R-Car · Yocto/AGL · MCU · LiDAR · ADAS"
+  },
+  {
+    "company": "Munters",
+    "title": "Team Lead & Principal Software Architect — Embedded & IoT",
+    "dates": "Dec 2011–Nov 2016",
+    "intro": "Built and led two embedded software teams—infrastructure and algorithms—with approximately 10 engineers, while serving as Principal Software Architect for the company’s embedded and IoT platforms.",
+    "bullets": [
+      [
+        "Team building & leadership",
+        "Hired, mentored and managed engineers across both teams. Guided technical decisions, coordinated project execution and resolved implementation and integration problems while remaining hands-on."
+      ],
+      [
+        "Platform architecture",
+        "Architected and implemented core embedded software infrastructure and IoT platforms from the ground up. Designed reusable foundations for applications, communications, device interfaces and product integration."
+      ],
+      [
+        "Lifecycle ownership",
+        "Owned requirements, architecture, implementation, testing and production deployment, aligning platform decisions with product needs and the work of both teams."
+      ],
+      [
+        "Embedded development",
+        "Developed C/C++ applications, communication protocols, GUI engines and firmware; worked across RTOS integration, BSP/HAL, device drivers and board bring-up."
+      ],
+      [
+        "Industrial platforms",
+        "Delivered control and management systems on ARM Cortex-M and MCU platforms including STM32, NXP LPC, AVR, PIC and Intel 8051, using FreeRTOS, CMX and ThreadX."
+      ]
+    ],
+    "stack": "C/C++ · ARM Cortex-M · STM32 · NXP LPC · AVR · PIC · 8051 · FreeRTOS · CMX · ThreadX · BSP/HAL · IoT"
+  },
+  {
+    "company": "Elbit Systems",
+    "title": "Senior Real-Time Embedded Software Engineer",
+    "dates": "Nov 2009–Dec 2011",
+    "intro": "Developed distributed real-time mission-computer software on custom multi-core embedded platforms in safety- and mission-critical environments.",
+    "bullets": [
+      [
+        "Distributed systems",
+        "Developed a complex application integrating video, graphics, analog/digital signal processing and advanced communications on a shared multi-core platform."
+      ],
+      [
+        "Real-time behavior",
+        "Addressed coordination of concurrent workloads and predictable real-time operation across application infrastructure and hardware/software interfaces."
+      ],
+      [
+        "RTOS expertise",
+        "Served as an in-house GHS Integrity RTOS expert, providing consultation and resolving complex OS-level and performance faults across projects."
+      ],
+      [
+        "Hands-on integration",
+        "Developed and integrated C/C++ software across Linux, GHS Integrity and VxWorks; investigated root causes across application and operating-system boundaries."
+      ]
+    ],
+    "stack": "C/C++ · GHS Integrity · VxWorks · Linux · Multi-core platforms · Video/graphics · Signal processing"
+  },
+  {
+    "company": "BVR Systems / Elbit continuation",
+    "title": "Senior Real-Time Embedded Software Engineer",
+    "dates": "Sep 2006–Dec 2011",
+    "intro": "Sole real-time embedded engineer responsible for board bring-up, OS integration and foundational software for Embedded Virtual Avionics (EVA). Continued this work within Elbit Systems following its acquisition of BVR in 2009.",
+    "bullets": [
+      [
+        "Platform bring-up",
+        "Brought up Freescale PowerPC and Intel boards running GHS Integrity RTOS; developed the low- and mid-level software needed to run virtual-avionics systems on real-time hardware."
+      ],
+      [
+        "Reusable infrastructure",
+        "Designed cross-platform, POSIX-compliant C/C++ infrastructure using ACE and STL for distributed real-time simulation. Built servers, services and utility libraries across GHS Integrity and Windows."
+      ],
+      [
+        "Virtual avionics",
+        "Contributed to integration of virtual avionics, sensors and weapons with live aircraft operation, including radar/EW simulation, hybrid real/virtual training and synchronized replay for debriefing."
+      ],
+      [
+        "Operational impact",
+        "Contributed to EVA systems deployed internationally and operational with air forces, enabling advanced virtual combat-training capabilities on trainer aircraft."
+      ]
+    ],
+    "stack": "C/C++ · PowerPC · Intel · GHS Integrity · Windows · ACE · STL · POSIX"
+  },
+  {
+    "company": "Albatronics",
+    "title": "Real-Time Embedded Software Engineer",
+    "dates": "Apr 2006–Sep 2006",
+    "intro": "Developed embedded software for defence and infrastructure projects across board bring-up, drivers, OS integration and MCU applications.",
+    "bullets": [
+      [
+        "Platform software",
+        "Brought up PowerPC boards on GHS Integrity RTOS and developed BSPs, device drivers and platform services."
+      ],
+      [
+        "Microcontrollers",
+        "Developed MCU software for MALAM and Elta defence projects."
+      ],
+      [
+        "Control applications",
+        "Designed and implemented a traffic-control and monitoring application for Ayalon Road Company; worked across C/C++, MFC, GHS Integrity and Windows."
+      ]
+    ],
+    "stack": "C/C++ · PowerPC · GHS Integrity · BSP/drivers · MCU · MFC"
+  },
+  {
+    "company": "N-Trig",
+    "title": "Real-Time Embedded Software Engineer",
+    "dates": "Aug 2005–Apr 2006",
+    "intro": "Developed DSP software for touch-sensing and input systems in early tablet PCs and flat-panel devices.",
+    "bullets": [
+      [
+        "DSP development",
+        "Developed C software for TI C54xx processors supporting touch-sensor and input-device functionality."
+      ],
+      [
+        "Drivers & integration",
+        "Designed and implemented embedded peripheral and input-hardware drivers, contributing to core touchscreen technology."
+      ]
+    ],
+    "stack": "C · TI C54xx DSP · DSP/BIOS · Device drivers"
+  },
+  {
+    "company": "Mango DSP",
+    "title": "Real-Time Embedded Software Engineer",
+    "dates": "Mar 2004–Aug 2005",
+    "intro": "Developed real-time defence and communications software across PowerPC and TI C64xx DSP platforms.",
+    "bullets": [
+      [
+        "Embedded software",
+        "Developed C software for military ground-based systems using PowerPC, TI C64xx and VxWorks."
+      ],
+      [
+        "Integration & drivers",
+        "Integrated communication interfaces and analog/digital signal-processing modules; developed device drivers for hardware/software integration, including Elbit Systems projects."
+      ]
+    ],
+    "stack": "C · PowerPC · TI C64xx DSP · VxWorks · Signal processing"
+  },
+  {
+    "company": "Formtest Solutions",
+    "title": "Senior ATE Software Engineer",
+    "dates": "Jan 2001–Mar 2004",
+    "intro": "Developed automated test equipment, simulation and control software for military airborne and ground-based systems.",
+    "bullets": [
+      [
+        "Motion control — Elisra",
+        "Developed motion-control software for laser devices on Elisra projects, integrating device control into the broader test-system environment."
+      ],
+      [
+        "ATE & simulation",
+        "Designed and implemented test applications and simulators for mission-critical defence equipment verification and diagnostics."
+      ],
+      [
+        "System integration",
+        "Integrated video units, analog/digital signal processing and communication interfaces into automated test systems."
+      ],
+      [
+        "Drivers & implementation",
+        "Developed peripheral I/O drivers and MCU software; implemented testing, control and diagnostic applications in C and ATEasy on Windows."
+      ]
+    ],
+    "stack": "C · ATEasy · Windows · MCU · I/O drivers · Motion control · ATE"
+  },
+  {
+    "company": "Ceragon Networks",
+    "title": "Radio-Electronics Technician",
+    "dates": "Jan 2000–Jan 2001",
+    "intro": "Developed, deployed and supported automated test equipment for RF broadband wireless systems in Israel and internationally.",
+    "bullets": [
+      [
+        "Test systems",
+        "Built and deployed RF ATE systems supporting production testing, inspection and troubleshooting; introduced test-process improvements."
+      ],
+      [
+        "Deployment & support",
+        "Installed systems and resolved issues across test equipment and its operating environment at local and international sites."
+      ],
+      [
+        "Software workflows",
+        "Designed and implemented database applications supporting inspection and quality workflows."
+      ]
+    ],
+    "stack": "RF broadband · ATE · Test-system deployment · Database applications"
+  }
+]

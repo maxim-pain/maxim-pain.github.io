@@ -1,0 +1,13 @@
+{
+  "name": "max-pain-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Buildless GitHub Pages portfolio. Packages are optional development checks only.",
+  "engines": {"node": "^22.22.2 || ^24.15.0 || >=26.0.0"},
+  "scripts": {
+    "check:static": "python3 scripts/check-site.py",
+    "check:interactions": "node scripts/check-interactions.cjs",
+    "generate": "python3 scripts/build-pages.py"
+  },
+  "devDependencies": {"jsdom": "31.0.1", "css-tree": "3.2.1"}
+}
