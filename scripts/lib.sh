@@ -23,19 +23,12 @@ die()  { printf '%sERROR%s %s\n' "$C_ERR" "$C_OFF" "$*" >&2; exit 1; }
 
 # ── config ───────────────────────────────────────────────────────────────────
 load_conf() {
-  if [ ! -f "$CONF" ]; then
-    die "No deploy.conf yet.
-
-  Create it and fill in your username + token:
-
-      cp \"$ROOT/deploy.conf.example\" \"$CONF\"
-      chmod 600 \"$CONF\"
-      \${EDITOR:-nano} \"$CONF\"
-"
+  if [ -f "$CONF" ]; then
+    # shellcheck disable=SC1090
+    . "$CONF"
+  elif [ -z "${GITHUB_USER:-}" ] || [ -z "${GITHUB_REPO:-}" ] || [ -z "${GITHUB_TOKEN:-}" ]; then
+    die "Provide GITHUB_USER, GITHUB_REPO and GITHUB_TOKEN in the environment, or create deploy.conf."
   fi
-
-  # shellcheck disable=SC1090
-  . "$CONF"
 
   : "${GITHUB_USER:?GITHUB_USER is empty in deploy.conf}"
   : "${GITHUB_REPO:?GITHUB_REPO is empty in deploy.conf}"
@@ -60,14 +53,15 @@ load_conf() {
     *) PAGES_URL="$PAGES_URL/$GITHUB_REPO" ;;          # project site → subpath
   esac
 
-  # Warn if the file is world-readable — it contains a token.
-  local perms
-  perms="$(stat -c '%a' "$CONF" 2>/dev/null || echo '')"
-  case "$perms" in
-    600|400) ;;
-    '') ;;
-    *) warn "deploy.conf is mode $perms. Tightening to 600."; chmod 600 "$CONF" ;;
-  esac
+  # A local config is optional. Environment-only auth leaves no secret file.
+  if [ -f "$CONF" ]; then
+    local perms
+    perms="$(stat -c '%a' "$CONF" 2>/dev/null || true)"
+    case "$perms" in
+      600|400|'') ;;
+      *) warn "deploy.conf is mode $perms. Tightening to 600."; chmod 600 "$CONF" ;;
+    esac
+  fi
 }
 
 # ── auth ─────────────────────────────────────────────────────────────────────
@@ -78,13 +72,15 @@ ASKPASS_FILE=""
 setup_auth() {
   ASKPASS_FILE="$(mktemp)"
   chmod 700 "$ASKPASS_FILE"
-  {
-    printf '#!/usr/bin/env bash\n'
-    printf 'case "$1" in\n'
-    printf '  *[Uu]sername*) printf %%s %s ;;\n' "$(printf '%q' "$GITHUB_USER")"
-    printf '  *) printf %%s %s ;;\n'             "$(printf '%q' "$GITHUB_TOKEN")"
-    printf 'esac\n'
-  } > "$ASKPASS_FILE"
+  # The helper contains variable references, never the credential itself.
+  export GITHUB_USER GITHUB_TOKEN
+  cat > "$ASKPASS_FILE" <<'ASKPASS'
+#!/usr/bin/env bash
+case "$1" in
+  *[Uu]sername*) printf '%s' "$GITHUB_USER" ;;
+  *) printf '%s' "$GITHUB_TOKEN" ;;
+esac
+ASKPASS
 
   export GIT_ASKPASS="$ASKPASS_FILE"
   export GIT_TERMINAL_PROMPT=0   # fail loudly instead of hanging on a prompt

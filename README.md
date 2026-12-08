@@ -54,9 +54,9 @@ Checks cover page landmarks, links/anchors, metadata, CV assets, data consistenc
 
 ## Git workflow
 
-Work is on `redesign/platform-portfolio-2026-12`. Main and the live GitHub Pages site are unchanged. This local implementation has not been pushed or merged.
+The redesign was developed on `redesign/platform-portfolio-2026-12`. GitHub Pages publishes the `main` branch. Keep implementation work on a review branch until publication is approved.
 
-Review the branch and complete visual QA first. Push this branch and open a PR only when that step is requested; merge to the Pages source branch only after approval. The legacy `push.sh` can publish the active checkout and should not be used as a preview command.
+Review the branch and complete visual QA before publication. Push and merge to the Pages source branch only after approval. `push.sh` is a publishing command, not a preview command: set `BRANCH` explicitly. Authentication can be supplied with environment variables (`GITHUB_USER`, `GITHUB_REPO`, `GITHUB_TOKEN`) without writing a credentials file. The temporary askpass helper references environment variables and is deleted when the command exits.
 
 ## Design
 
